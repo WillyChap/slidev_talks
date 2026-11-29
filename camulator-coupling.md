@@ -77,7 +77,7 @@ Weather is where machine learning has already arrived. This is the WeatherBench 
 
 ---
 
-# <span class="cm-tswap"><b v-click.hide="1">How a coupled climate model works</b><b v-click="1">Swap the atmosphere for a neural network</b></span>
+# <span class="cm-tswap"><b v-click.hide="1">Coupled climate modeling</b><b v-click="1">Swap the atmosphere for a neural network</b></span>
 
 <div class="cm-cols">
 <div>
@@ -98,8 +98,8 @@ Weather is where machine learning has already arrived. This is the WeatherBench 
 <div class="cm-stack">
 <div v-click.hide="1">
 
-- **Represent Earth on a grid.** Physical equations evolve the atmosphere, ocean, land and sea ice through time, at roughly 100 km resolution here.
-- **Connect the components.** They exchange heat, water and momentum: winds drive ocean currents, while ocean temperatures affect the atmosphere.
+- **Numerically solved PDEs on a grid.** Physical equations evolve the atmosphere, ocean, land and sea ice (etc) through time, at roughly 100 km resolution here.
+- **Connect the components.** They exchange energy, water and momentum. E.g., winds drive ocean currents, while ocean temperatures affect the atmosphere.
 
 </div>
 <div v-click="1">
@@ -110,7 +110,7 @@ Weather is where machine learning has already arrived. This is the WeatherBench 
 </div>
 </div>
 
-- **Let climate emerge.** Repeated interactions produce weather, variability and the response to changing greenhouse gases.
+- **Climate signal emerges.** Repeated interactions produce weather, variability and the response to changing greenhouse gases.
 
 <div class="cm-grid">
 <GridGlobe />

@@ -145,15 +145,15 @@ Here is what the speed buys. Coupled to the CESM ocean and sea-ice models, the e
 # What a climate model is and needs to do
 
 <div class="cm-cap">
-  <div class="card"><div class="yr">1960s</div><b>Warm by the right amount when CO₂ rises</b><span>climate sensitivity, set mostly by clouds</span><div class="chip part">ML: warms with CO₂, reason not yet shown</div></div>
-  <div class="card"><div class="yr">1970s–90s</div><b>Exchange heat with a dynamic ocean</b><span>how fast warming happens; El Niño</span><div class="chip part">ML: this talk</div></div>
+  <div class="card"><div class="yr">1960s</div><b>Warm by the right amount when CO₂ rises</b><span>climate sensitivity; e.g., cloud feedback</span><div class="chip part">ML: warms with CO₂, reason not yet shown</div></div>
+  <div class="card"><div class="yr">1970s–90s</div><b>Exchange heat with a dynamic ocean</b><span>helps set how fast warming happens; El Niño</span><div class="chip part">ML: this talk</div></div>
   <div class="card"><div class="yr">1990s</div><b>Account for warming that aerosols mask</b><span>a cooling forcing that acts through clouds</span><div class="chip no">ML: aerosols usually not an input</div></div>
   <div class="card"><div class="yr">2000s</div><b>Take up carbon on land and in the ocean</b><span>how much emitted CO₂ stays in the air</span><div class="chip no">ML: not included</div></div>
 </div>
 <div class="cm-cap-arrow"><div class="bar"></div><svg viewBox="0 0 14 14"><polygon points="0,0 14,7 0,14"/></svg></div>
 <div class="cm-cap-lab">about 50 years of physical model development</div>
 
-None of these can be learned from observations of the future; each had to be built in.
+None of these can be learned from observations, each had to be reasoned through physical laws and feedbacks.
 
 <div class="cm-src">Framing after T. Schneider. Manabe & Wetherald (1967); Manabe & Bryan (1969); Charney et al. (1979); Mitchell et al. (1995); Cox et al. (2000).</div>
 <!--
@@ -169,7 +169,7 @@ What does a climate model need to be able to do, and how long did it take physic
 <div class="cm-couple cm-couple-big cm-ladder">
   <div class="box gpu">Shown<br /><small>run stably for decades and follow a forced historical trajectory</small></div>
   <div class="arrows"><span>CAMulator (Chapman et al. 2025), ACE2 (Watt-Meyer et al. 2025)</span></div>
-  <div class="box" v-click="1">Open<br /><small>whether they respond to CO₂ and the ocean through the right mechanisms</small></div>
+  <div class="box" v-click="1">Open<br /><small>whether they respond to CO₂ (and other forcing) and the ocean through the right mechanisms</small></div>
   <div class="arrows" v-click="1"><span>in one training run, CO₂ and sea temperature rise together</span></div>
 </div>
 

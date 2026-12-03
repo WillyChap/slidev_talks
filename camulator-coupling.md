@@ -511,7 +511,7 @@ With the interface corrected, the mean climate of the coupled run is close to th
 
 ---
 
-# Warming follows the forcing
+# The coupled system responds to CO2 
 
 <img src="/coupling/t2m_forced_response.png" class="cm-fig-wide cm-fig-tall" alt="Four panels of near-surface temperature anomaly 1981 to 2040 for global, land, ocean and Arctic; coupled runs with full scenario, forcing held at 2014 and constant 1990 forcing, against CESM2 runs" />
 
@@ -525,7 +525,7 @@ Three coupled runs differ only in their forcing, meaning greenhouse gases and th
 
 ---
 
-# El Niño in the coupled system is too weak
+# ENSO in the coupled system is too weak
 
 <div class="cm-cols cm-fill">
 <div>

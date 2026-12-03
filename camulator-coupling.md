@@ -14,8 +14,8 @@ themeConfig:
       - { label: Motivation, start: 2, end: 7 }
       - { label: The emulator, start: 8, end: 10 }
       - { label: Coupling, start: 11, end: 16 }
-      - { label: Coupled climate, start: 17, end: 24 }
-      - { label: Next, start: 25, end: 26 }
+      - { label: Coupled climate, start: 17, end: 22 }
+      - { label: Next, start: 23, end: 24 }
     hideOnCover: true
 ---
 
@@ -525,7 +525,7 @@ Three coupled runs differ only in their forcing, meaning greenhouse gases and th
 
 ---
 
-# El Niño and the Niño-3.4 index
+# ENSO in the coupled system is too weak
 
 <div class="cm-cols cm-cols-wide">
 <div>
@@ -535,61 +535,18 @@ Three coupled runs differ only in their forcing, meaning greenhouse gases and th
 </div>
 <div class="cm-right">
 
-- Trade winds pile warm water in the west and draw cold water up in the east.
-- During El Niño the trades weaken and the central and eastern Pacific warm by 1 to 3 K for about a year.
-- The Niño-3.4 index is the SST anomaly averaged over the black box.
-- In these runs the emulator has 8 El Niño winters against CESM2's 15, with the warming centred further west.
+- The Niño-3.4 index is the SST anomaly in the black box; El Niño warms it 1 to 3 K for about a year.
+- The emulator has 8 El Niño winters against CESM2's 15, with the warming centred further west.
+- Its variability is 0.97 K, below all 50 CESM2 runs (1.33 ± 0.14 K).
+- A fixed wind-stress correction raises it to 1.20 K, so the problem is in the winds.
 
 </div>
 </div>
 
-<div class="cm-src">Mean SST anomaly over El Niño winters (Dec–Feb Niño-3.4 ≥ +0.5 K), 1981–2014. Top: CESM2 Large Ensemble run 1251.005, the median Niño-3.4 variability of 50. Bottom: coupled CAMulator.</div>
+<div class="cm-src">Mean SST anomaly over El Niño winters (Dec–Feb Niño-3.4 ≥ +0.5 K), 1981–2014. Top: CESM2 Large Ensemble run 1251.005, the median Niño-3.4 variability of 50. Bottom: coupled CAMulator. Variability: s.d. of monthly Niño-3.4 anomalies.</div>
 
 <!--
-For those outside climate science, a word on what El Niño is and how we measure it. Across the tropical Pacific the trade winds blow from east to west. They pile warm water up in the west and pull cold water up from below in the east. Every few years the trades weaken, the warm water spreads east, and the central and eastern Pacific warm by one to three degrees for about a year. These maps are the average sea-surface temperature anomaly over the El Niño winters of each run, and the black box is the Niño-3.4 region whose average is the standard index. The pattern is recognisable in the emulator, but two things differ. Over the same 34 years it has eight El Niño winters where CESM2 has fifteen, and its warming is centred near the date line, west of where CESM2 puts it.
--->
-
----
-
-# Fewer El Niño events in the coupled system
-
-<img src="/coupling/nino34_compare.png" class="cm-fig-wide cm-fig-tall" alt="Niño-3.4 SST anomaly from 1981 to 2014 for a typical CESM2 run, the coupled emulator, and the coupled emulator with a wind-stress correction, on the same scale" />
-
-Single events reach CESM2-like peaks; there are fewer of them (2.1 against 2.8 ± 0.4 El Niños per decade), and they rarely swing into La Niña.
-
-<div class="cm-src">Niño-3.4 SST anomaly, 3-month mean, 1981–2014; s.d. of monthly anomalies. Each run has its own chaotic history, so event years are not expected to match.</div>
-
-<!--
-Here is the index for three runs on the same scale. The top row is a typical CESM2 run, chosen as the one with the median variability of the fifty. The middle row is the coupled emulator. Remember the event years are not supposed to line up; each run has its own history. What should match is the character, and it does not. The emulator's individual El Niños reach normal peaks, but there are fewer of them, about two per decade against nearly three, and a warm event rarely flips into a cold one the way it does in CESM2. The bottom row adds the fixed wind-stress correction: events come more often, the swings between warm and cold return, and the variability rises to 1.20 kelvin.
--->
-
----
-
-# ENSO in the coupled system is too weak
-
-<div class="cm-cols cm-fill">
-<div>
-
-<img src="/coupling/enso_hist.png" class="cm-fig-col" alt="Histogram of tropical Pacific SST variability across 50 CESM2 runs, with lines for the coupled run and the corrected run" />
-
-</div>
-<div>
-
-<div class="cm-right">
-
-- Tropical Pacific variability is 0.97 K, below all 50 CESM2 runs (1.33 ± 0.14 K).
-- A fixed correction to the wind stress the ocean receives raises it to 1.20 K, inside their range.
-- The correction is the same every year; it shows where the problem is but does not fix the emulator.
-
-</div>
-
-<div class="cm-src">Standard deviation of monthly Niño-3.4 SST anomalies, 1981–2014. Grey: 50 CESM2 runs that differ only in their initial state.</div>
-
-</div>
-</div>
-
-<!--
-The main failure is El Niño. The grey histogram is fifty CESM2 runs that differ only in tiny changes to their starting state, so their spread is the natural chance variation of El Niño. In the coupled emulator the tropical Pacific varies about three quarters as much as in the physical model, 0.97 kelvin, below every one of the fifty Large Ensemble runs. A fixed monthly correction added to the wind stress the ocean receives brings it to 1.20 kelvin, inside the range. That tells us the problem is in the winds over the tropical Pacific. It does not fix the emulator, because the correction is the same every year whatever the atmosphere does.
+The main failure is El Niño. For those outside climate science: across the tropical Pacific the trade winds blow from east to west, piling warm water up in the west and pulling cold water up in the east. Every few years the trades weaken, the warm water spreads east, and the central and eastern Pacific warm by one to three degrees for about a year. The standard index is the sea-surface temperature anomaly averaged over the black box, the Niño-3.4 region. These maps are the average anomaly over each run's El Niño winters. The pattern is recognisable in the emulator, but over the same 34 years it has eight El Niño winters where CESM2 has fifteen, and its warming is centred near the date line, west of where CESM2 puts it. Measured as the standard deviation of the index, the emulator varies 0.97 kelvin, below every one of the fifty CESM2 Large Ensemble runs. A fixed monthly correction added to the wind stress the ocean receives brings it to 1.20 kelvin, inside their range. That tells us the problem is in the winds over the tropical Pacific, which is the next slide. The correction itself is not a fix, because it is the same every year whatever the atmosphere does.
 -->
 
 ---
@@ -687,6 +644,49 @@ Yuanpu Li, Sean Heslin, Charlie Becker, Aiden Pape, Ona Melvin, Eric Gosnell, Ta
 
 <!--
 To summarise: a neural-network atmosphere can drive the CESM ocean and sea ice for decades, with a mean climate close to the physical model and warming that follows the forcing beyond the training years. Most of the early failures were in the interface between Python and Fortran. The remaining ones, a weak El Niño and the response to carbon dioxide, come from responses the emulator learned from a single simulation, and the next round trains those responses against the physical model directly. I am happy to take questions.
+-->
+
+---
+
+# Backup: Niño-3.4 time series, fewer events
+
+<img src="/coupling/nino34_compare.png" class="cm-fig-wide cm-fig-tall" alt="Niño-3.4 SST anomaly from 1981 to 2014 for a typical CESM2 run, the coupled emulator, and the coupled emulator with a wind-stress correction, on the same scale" />
+
+Single events reach CESM2-like peaks; there are fewer of them (2.1 against 2.8 ± 0.4 El Niños per decade), and they rarely swing into La Niña.
+
+<div class="cm-src">Niño-3.4 SST anomaly, 3-month mean, 1981–2014; s.d. of monthly anomalies. Each run has its own chaotic history, so event years are not expected to match.</div>
+
+<!--
+Here is the index for three runs on the same scale. The top row is a typical CESM2 run, chosen as the one with the median variability of the fifty. The middle row is the coupled emulator. Remember the event years are not supposed to line up; each run has its own history. What should match is the character, and it does not. The emulator's individual El Niños reach normal peaks, but there are fewer of them, about two per decade against nearly three, and a warm event rarely flips into a cold one the way it does in CESM2. The bottom row adds the fixed wind-stress correction: events come more often, the swings between warm and cold return, and the variability rises to 1.20 kelvin.
+-->
+
+---
+
+# Backup: ENSO variability across the CESM2 ensemble
+
+<div class="cm-cols cm-fill">
+<div>
+
+<img src="/coupling/enso_hist.png" class="cm-fig-col" alt="Histogram of tropical Pacific SST variability across 50 CESM2 runs, with lines for the coupled run and the corrected run" />
+
+</div>
+<div>
+
+<div class="cm-right">
+
+- Tropical Pacific variability is 0.97 K, below all 50 CESM2 runs (1.33 ± 0.14 K).
+- A fixed correction to the wind stress the ocean receives raises it to 1.20 K, inside their range.
+- The correction is the same every year; it shows where the problem is but does not fix the emulator.
+
+</div>
+
+<div class="cm-src">Standard deviation of monthly Niño-3.4 SST anomalies, 1981–2014. Grey: 50 CESM2 runs that differ only in their initial state.</div>
+
+</div>
+</div>
+
+<!--
+The main failure is El Niño. The grey histogram is fifty CESM2 runs that differ only in tiny changes to their starting state, so their spread is the natural chance variation of El Niño. In the coupled emulator the tropical Pacific varies about three quarters as much as in the physical model, 0.97 kelvin, below every one of the fifty Large Ensemble runs. A fixed monthly correction added to the wind stress the ocean receives brings it to 1.20 kelvin, inside the range. That tells us the problem is in the winds over the tropical Pacific. It does not fix the emulator, because the correction is the same every year whatever the atmosphere does.
 -->
 
 ---

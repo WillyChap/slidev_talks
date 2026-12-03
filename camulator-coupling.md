@@ -146,7 +146,7 @@ Here is what the speed buys. Coupled to the CESM ocean and sea-ice models, the e
 
 <div class="cm-cap">
   <div class="card"><div class="yr">1960s</div><b>Warm by the right amount when CO₂ rises</b><span>climate sensitivity; e.g., cloud feedback</span><div class="chip part">ML: warms with CO₂, reason not yet shown</div></div>
-  <div class="card"><div class="yr">1970s–90s</div><b>Exchange heat with a dynamic ocean</b><span>helps set how fast warming happens; El Niño</span><div class="chip part">ML: this talk</div></div>
+  <div class="card"><div class="yr">1969–1990s</div><b>Exchange heat with a dynamic ocean</b><span>helps set how fast warming happens; El Niño</span><div class="chip part">ML: this talk</div></div>
   <div class="card"><div class="yr">1990s</div><b>Account for warming that aerosols mask</b><span>a cooling forcing that acts through clouds</span><div class="chip no">ML: aerosols usually not an input</div></div>
   <div class="card"><div class="yr">2000s</div><b>Take up carbon on land and in the ocean</b><span>how much emitted CO₂ stays in the air</span><div class="chip no">ML: not included</div></div>
 </div>
@@ -155,9 +155,9 @@ Here is what the speed buys. Coupled to the CESM ocean and sea-ice models, the e
 
 None of these can be learned from observations, each had to be reasoned through physical laws and feedbacks.
 
-<div class="cm-src">Framing after T. Schneider. Manabe & Wetherald (1967); Manabe & Bryan (1969); Charney et al. (1979); Mitchell et al. (1995); Cox et al. (2000).</div>
+<div class="cm-src">Framing after T. Schneider. Manabe & Wetherald (1967); Manabe & Bryan (1969); Charney et al. (1979); Stouffer, Manabe & Bryan (1989); Philander et al. (1992); Mitchell et al. (1995); Cox et al. (2000).</div>
 <!--
-What does a climate model need to be able to do, and how long did it take physical models to get there? This framing follows Tapio Schneider. In the 1960s, Manabe's radiative models first warmed by about the right amount when carbon dioxide rose. From the 1970s to the 1990s, models were coupled to dynamic oceans, which set how fast warming happens and produce El Niño. In the 1990s they learned that aerosols mask part of the greenhouse warming. Around 2000 they began to take up carbon on land and in the ocean. None of this could be learned from observations of the future; each piece was built in, over about fifty years. Machine-learning emulators warm with carbon dioxide but have not shown it is for the right reason, coupling to an ocean is this talk, and the last two are not there yet.
+What does a climate model need to be able to do, and how long did it take physical models to get there? This framing follows Tapio Schneider. In the 1960s, Manabe's radiative models first warmed by about the right amount when carbon dioxide rose. Manabe and Bryan coupled the first atmosphere to a dynamic ocean in 1969, but it took until the late 1980s for coupled models to show how fast warming happens, and around 1990, with Philander and colleagues at Princeton, for them to produce El Niño-like variability, with an ocean model of the tropical Pacific only. Until the late 1990s most coupled models also needed artificial flux corrections to keep them from drifting. In the 1990s they learned that aerosols mask part of the greenhouse warming. Around 2000 they began to take up carbon on land and in the ocean. None of this could be learned from observations of the future; each piece was built in, over about fifty years. Machine-learning emulators warm with carbon dioxide but have not shown it is for the right reason, coupling to an ocean is this talk, and the last two are not there yet.
 -->
 ---
 
@@ -453,7 +453,7 @@ This is the main physical point of the coupling. The neural network predicts sur
 </div>
 
 <!--
-The first coupled runs drifted cold, and the cause turned out to be bugs in the exchange code, such as a temperature passed from the wrong level, not the network. With those fixed, the coupled system runs. It has gone from 1981 to 2040 without blowing up, which was not guaranteed: an emulator trained over a prescribed ocean has never seen its own errors fed back through an ocean. The movie shows one year of the coupled run, with sea-surface temperature anomalies, sea ice in white and rain in cyan. El Niño events develop and decay, storms cross the oceans, and the ice edge moves with the seasons. And it is fast: 55 to 60 simulated years per day, about ten times faster than CESM2, with most of the remaining time spent in the ocean and sea ice rather than the atmosphere.
+The first coupled runs drifted cold, and the cause turned out to be bugs in the exchange code, such as a temperature passed from the wrong level, not the network. With those fixed, the coupled system runs. It has gone from 1981 to 2040 without blowing up, which was not guaranteed: an emulator trained over a prescribed ocean has never seen its own errors fed back through an ocean. The movie shows one year of the coupled run, with sea-surface temperature anomalies, sea ice in white and rain in cyan. El Niño events develop and decay, storms cross the oceans, and the ice edge moves with the seasons. No flux correction is applied, which physical coupled models themselves needed until the late 1990s. And it is fast: 55 to 60 simulated years per day, about ten times faster than CESM2, with most of the remaining time spent in the ocean and sea ice rather than the atmosphere.
 -->
 
 ---

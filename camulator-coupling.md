@@ -14,8 +14,8 @@ themeConfig:
       - { label: Motivation, start: 2, end: 7 }
       - { label: The emulator, start: 8, end: 10 }
       - { label: Coupling, start: 11, end: 16 }
-      - { label: Coupled climate, start: 17, end: 22 }
-      - { label: Next, start: 23, end: 24 }
+      - { label: Coupled climate, start: 17, end: 24 }
+      - { label: Next, start: 25, end: 26 }
     hideOnCover: true
 ---
 
@@ -521,6 +521,36 @@ With 1990 forcing the coupled system does not drift. Holding the forcing at 2014
 
 <!--
 Three coupled runs differ only in their forcing, meaning greenhouse gases and the other external drivers. With the forcing held at 1990 values, the orange line, the system does not drift for sixty years, so the warming in the other runs is not a numerical drift. With the forcing held at 2014, the pink line, warming stops. With the SSP2-4.5 scenario, the blue line, warming continues past the end of the training data. The grey band follows a stronger scenario after 2015, so the comparison after that year is approximate.
+-->
+
+---
+
+# El Niño and the Niño-3.4 index
+
+<img src="/coupling/nino34_map.png" class="cm-fig-wide cm-fig-short" alt="Map of the tropical Pacific with the Niño-3.4 box between 5°S and 5°N, 170°W and 120°W, marked in red" />
+
+- Trade winds pile warm water in the west and draw cold water up in the east.
+- During El Niño the trades weaken, warm water spreads east, and the box warms 1 to 3 K for about a year.
+- The Niño-3.4 index is the sea-surface temperature anomaly averaged over the red box.
+
+<div class="cm-src">Box: 5°S–5°N, 170°W–120°W. Anomaly: departure from the monthly mean of 1981–2014, trend removed.</div>
+
+<!--
+For those outside climate science, a word on what El Niño is and how we measure it. Across the tropical Pacific the trade winds blow from east to west. They pile warm water up in the west, the warm pool, and pull cold water up from below in the east, the cold tongue. Every few years the trades weaken, the warm water sloshes east, and the central and eastern Pacific warm by one to three degrees for about a year. That is El Niño, and La Niña is the opposite. The standard way to track it is a single number: the sea-surface temperature anomaly averaged over this red box, the Niño-3.4 region. Its standard deviation is how strong El Niño is in a model.
+-->
+
+---
+
+# Fewer El Niño events in the coupled system
+
+<img src="/coupling/nino34_compare.png" class="cm-fig-wide cm-fig-tall" alt="Niño-3.4 SST anomaly from 1981 to 2014 for a typical CESM2 run, the coupled emulator, and the coupled emulator with a wind-stress correction, on the same scale" />
+
+Single events reach CESM2-like peaks; there are fewer of them (2.1 against 2.8 ± 0.4 El Niños per decade), and they rarely swing into La Niña.
+
+<div class="cm-src">Niño-3.4 SST anomaly, 3-month mean, 1981–2014; s.d. of monthly anomalies. Each run has its own chaotic history, so event years are not expected to match.</div>
+
+<!--
+Here is the index for three runs on the same scale. The top row is a typical CESM2 run, chosen as the one with the median variability of the fifty. The middle row is the coupled emulator. Remember the event years are not supposed to line up; each run has its own history. What should match is the character, and it does not. The emulator's individual El Niños reach normal peaks, but there are fewer of them, about two per decade against nearly three, and a warm event rarely flips into a cold one the way it does in CESM2. The bottom row adds the fixed wind-stress correction: events come more often, the swings between warm and cold return, and the variability rises to 1.20 kelvin.
 -->
 
 ---

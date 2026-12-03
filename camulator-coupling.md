@@ -527,16 +527,26 @@ Three coupled runs differ only in their forcing, meaning greenhouse gases and th
 
 # El Niño and the Niño-3.4 index
 
-<img src="/coupling/nino34_map.png" class="cm-fig-wide cm-fig-short" alt="Map of the tropical Pacific with the Niño-3.4 box between 5°S and 5°N, 170°W and 120°W, marked in red" />
+<div class="cm-cols cm-cols-wide">
+<div>
+
+<img src="/coupling/nino34_composite.png" class="cm-fig-col" alt="Maps of mean sea-surface temperature anomaly during El Niño winters, CESM2 above and coupled CAMulator below, with the Niño-3.4 box drawn on each" />
+
+</div>
+<div class="cm-right">
 
 - Trade winds pile warm water in the west and draw cold water up in the east.
-- During El Niño the trades weaken, warm water spreads east, and the box warms 1 to 3 K for about a year.
-- The Niño-3.4 index is the sea-surface temperature anomaly averaged over the red box.
+- During El Niño the trades weaken and the central and eastern Pacific warm by 1 to 3 K for about a year.
+- The Niño-3.4 index is the SST anomaly averaged over the black box.
+- In these runs the emulator has 8 El Niño winters against CESM2's 15, with the warming centred further west.
 
-<div class="cm-src">Box: 5°S–5°N, 170°W–120°W. Anomaly: departure from the monthly mean of 1981–2014, trend removed.</div>
+</div>
+</div>
+
+<div class="cm-src">Mean SST anomaly over El Niño winters (Dec–Feb Niño-3.4 ≥ +0.5 K), 1981–2014. Top: CESM2 Large Ensemble run 1251.005, the median Niño-3.4 variability of 50. Bottom: coupled CAMulator.</div>
 
 <!--
-For those outside climate science, a word on what El Niño is and how we measure it. Across the tropical Pacific the trade winds blow from east to west. They pile warm water up in the west, the warm pool, and pull cold water up from below in the east, the cold tongue. Every few years the trades weaken, the warm water sloshes east, and the central and eastern Pacific warm by one to three degrees for about a year. That is El Niño, and La Niña is the opposite. The standard way to track it is a single number: the sea-surface temperature anomaly averaged over this red box, the Niño-3.4 region. Its standard deviation is how strong El Niño is in a model.
+For those outside climate science, a word on what El Niño is and how we measure it. Across the tropical Pacific the trade winds blow from east to west. They pile warm water up in the west and pull cold water up from below in the east. Every few years the trades weaken, the warm water spreads east, and the central and eastern Pacific warm by one to three degrees for about a year. These maps are the average sea-surface temperature anomaly over the El Niño winters of each run, and the black box is the Niño-3.4 region whose average is the standard index. The pattern is recognisable in the emulator, but two things differ. Over the same 34 years it has eight El Niño winters where CESM2 has fifteen, and its warming is centred near the date line, west of where CESM2 puts it.
 -->
 
 ---

@@ -293,3 +293,9 @@
 .agu-stack > div { grid-area: 1 / 1; transition: opacity 0.5s ease, transform 0.5s ease; }
 .agu-stack > div.slidev-vclick-hidden { opacity: 0; transform: translateY(8px); }
 .agu-foot { font-size: 0.75rem; margin-top: 0.6rem; }
+.agu-take { margin-top: 1.4rem; min-height: 220px; }
+.agu-take .big { font-size: 2.1rem; font-weight: 700; color: var(--cu-text); white-space: nowrap; }
+.agu-take .big .m { color: #B54E00; }
+.agu-take .big .a { color: #0072B2; }
+.agu-take > div > span { font-size: 0.82rem; }
+.agu-left { font-size: 0.95em; }

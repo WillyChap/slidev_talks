@@ -253,31 +253,40 @@ Rain is where the loss of small scales reaches the hazard. Each curve is the fra
 -->
 
 ---
-clicks: 1
----
 
-# Deficits from CAM6 under MSE and AMSE losses
+# AMSE restores most of the AR structure
 
-<div class="cm-cols agu-sum">
+<div class="cm-three agu-take">
 <div>
+<b>Small scales</b>
+<div class="big"><span class="m">−16%</span> → <span class="a">−7%</span></div>
+<span>kinetic energy above wavenumber 10, 850 hPa</span>
+<em>300 hPa: −29% → −13%</em>
+</div>
+<div>
+<b>Fronts</b>
+<div class="big"><span class="m">4.1%</span> → <span class="a">8.0%</span></div>
+<span>ARs with intense frontogenesis; CAM6 8.7%</span>
+<em>tail and middle within 9% of CAM6</em>
+</div>
+<div>
+<b>Heavy rain</b>
+<div class="big"><span class="m">−14%</span> → <span class="a">−10%</span></div>
+<span>cool-season per-AR maximum rain</span>
+<em>warm season indistinguishable from CAM6</em>
+</div>
+</div>
 
-<DeficitDumbbell />
+<div class="agu-left">
+
+**What remains:** frontogenesis at the AR head stays 18% weak. **Next:** a matched pair of emulators that differ in the loss alone.
 
 </div>
-<div class="cm-right">
 
-- AMSE **halves** the loss of small-scale kinetic energy.
-- Frontogenesis in the tail and middle recovers to **within 9%** of CAM6.
-- The **head** of the AR stays 18% weak, the 500-hPa front 13%.
-- Next test: a matched pair of emulators that differ **in the loss alone**.
-
-</div>
-</div>
-
-<div class="cm-src">35-year free runs, 1980–2014; North Pacific ARs; bomb cyclones over the Northern Hemisphere. Frontogenesis rows use the cross-section maximum.</div>
+<div class="cm-src">MSE (orange) → AMSE (blue), percent difference from CAM6 unless stated. 35-year free runs, 1980–2014, North Pacific ARs.</div>
 
 <!--
-Here are the measures side by side, starting from the emulator trained with mean squared error. [click] Every one moves toward zero under the adjusted loss, and the recovery is largest in the spectrum and in the frontogenesis that depends on it. The rain tail and the count of rapidly deepening cyclones recover by less. Two residuals remain, highlighted. Frontogenesis at the head of the river is still 18 percent weak, and the upper-level front is 13 percent weak, which earlier work ties to the mean-state baroclinic zone and which a spectral loss would leave alone. A matched pair of emulators that differ in the loss alone will tell us how much of this recovery the loss itself owns.
+To sum up. Trained with mean squared error, the emulator gets the climatology of rivers right but damps the small scales, and with them the fronts and the heaviest rain. Changing the training objective to the adjusted loss halves the kinetic energy deficit, doubles the share of rivers with intense fronts back to nearly the CAM6 value, and closes the warm-season rain tail and part of the cool-season one. What remains is the head of the river, still 18 percent weak in frontogenesis. A matched pair of emulators that differ in the loss alone will tell us how much of this recovery the loss itself owns.
 -->
 
 ---
@@ -361,4 +370,32 @@ Here are the three simulations as weather. Twenty January days over the North Pa
 
 <!--
 Composite every North Pacific river in the common frame and the differences become maps. The top row is CAM6: frontogenesis at 850 hPa sits on the cold edge of the river and peaks at the head, and the front at 500 hPa lies along the cold flank. The middle row is the emulator trained with mean squared error minus CAM6, and the upper front is weak along the whole river. In the bottom row, with the adjusted loss, that deficit has largely gone and the low-level frontogenesis in the tail and middle has recovered. The blue patch at the head remains in both.
+-->
+
+---
+clicks: 1
+---
+
+# Backup: deficits from CAM6 under MSE and AMSE losses
+
+<div class="cm-cols agu-sum">
+<div>
+
+<DeficitDumbbell />
+
+</div>
+<div class="cm-right">
+
+- AMSE **halves** the loss of small-scale kinetic energy.
+- Frontogenesis in the tail and middle recovers to **within 9%** of CAM6.
+- The **head** of the AR stays 18% weak, the 500-hPa front 13%.
+- Next test: a matched pair of emulators that differ **in the loss alone**.
+
+</div>
+</div>
+
+<div class="cm-src">35-year free runs, 1980–2014; North Pacific ARs; bomb cyclones over the Northern Hemisphere. Frontogenesis rows use the cross-section maximum.</div>
+
+<!--
+Here are the measures side by side, starting from the emulator trained with mean squared error. [click] Every one moves toward zero under the adjusted loss, and the recovery is largest in the spectrum and in the frontogenesis that depends on it. The rain tail and the count of rapidly deepening cyclones recover by less. Two residuals remain, highlighted. Frontogenesis at the head of the river is still 18 percent weak, and the upper-level front is 13 percent weak, which earlier work ties to the mean-state baroclinic zone and which a spectral loss would leave alone. A matched pair of emulators that differ in the loss alone will tell us how much of this recovery the loss itself owns.
 -->

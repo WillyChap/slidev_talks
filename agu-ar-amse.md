@@ -1,7 +1,7 @@
 ---
 theme: cu-boulder
 title: "Atmospheric river structure in a climate emulator trained with MSE and AMSE losses"
-coverAuthor: "Will Chapman · University of Colorado Boulder and NSF NCAR"
+coverAuthor: "W. Chapman (CU Boulder and NSF NCAR) · S. C. Heslin (CU Boulder)"
 coverDate: "AGU Annual Meeting · December 2026"
 mdc: true
 routerMode: hash
@@ -13,7 +13,7 @@ themeConfig:
     sections:
       - { label: Emulator and ARs, start: 2, end: 4 }
       - { label: The loss, start: 5, end: 6 }
-      - { label: Fronts, start: 7, end: 9 }
+      - { label: AR structure, start: 7, end: 9 }
       - { label: Rain, start: 10, end: 10 }
       - { label: Summary, start: 11, end: 11 }
     hideOnCover: true
@@ -88,17 +88,33 @@ Two free runs share a calendar and no weather, so a map of one minus the other f
 -->
 
 ---
+clicks: 1
+---
 
-# Why MSE rewards a smooth prediction
+# <span class="cm-tswap"><b v-click.hide="1">MSE and AMSE in spectral form</b><b v-click="1">Why MSE rewards a smooth prediction</b></span>
+
+<div class="agu-stack">
+<div v-click.hide="1">
+
+<img src="/agu-ar/loss_equations.png" class="agu-fig" style="max-height: 250px; margin-top: 0.8rem" alt="MSE and AMSE written as sums over wavenumber of an amplitude term and a coherence term" />
+
+Here *x* is the prediction, *y* the target, PSD the power spectral density at wavenumber *k* and Coh their coherence. Where coherence is low, **MSE rewards a prediction with less variance than the target**, and AMSE removes that reward.
+
+</div>
+<div v-click="1">
 
 <LossExplainer />
 
-<div class="cm-src">Schematic for one wavenumber. MSE = (a − 1)² + 2a(1 − ρ); AMSE replaces the second term with 2 max(a², 1)(1 − ρ), Subich et al. (2025). a: predicted ÷ true amplitude; ρ: coherence with the truth.</div>
+</div>
+</div>
+
+<div class="cm-src">Subich et al. (2025). Interactive panel: one wavenumber, a = predicted ÷ true amplitude, ρ = coherence; MSE = (a − 1)² + 2a(1 − ρ), AMSE = (a − 1)² + 2 max(a², 1)(1 − ρ).</div>
 
 <!--
-Mean squared error splits, wavenumber by wavenumber, into an amplitude term and a coherence term. Drag the slider down toward low predictability, which is where the small scales sit after a few steps. The minimum of the orange curve slides to the left: when the network cannot place a feature, the cheapest answer is to predict less of it, and the energy kept at that scale falls as the square of the coherence. The emulator learns to smooth. Subich and colleagues change the coherence term so that predicting less variance than the truth brings no reward. The blue minimum stays at the true amplitude whatever the coherence: the feature may be in the wrong place, but it is there.
--->
+Mean squared error can be written as a sum over wavenumbers of two terms. The first compares the amplitude of the prediction with that of the target. The second is the product of the two amplitudes multiplied by one minus their coherence, the spectral counterpart of correlation. At scales the network is unable to predict, the coherence is low, and the cheapest way to shrink the second term is to predict less variance. That is the smoothing. Subich and colleagues replace the product by the larger of the two spectral densities, so a prediction with less variance than the target gains nothing. Sean Heslin applies the same loss to GraphCast.
 
+[click] For one wavenumber: drag predictability down and the MSE minimum slides to lower amplitude, keeping only the square of the coherence in energy. The AMSE minimum stays at the true amplitude: the feature may be misplaced, but it is there.
+-->
 ---
 
 # Small-scale kinetic energy at 850 hPa
@@ -133,41 +149,50 @@ Here is what the change of loss does to the emulator. This is kinetic energy at 
 
 ---
 
-# Low-level vorticity and rain in three free runs
+# Maximum IVT of North Pacific ARs
 
-<img src="/agu-ar/vort_rain_3runs.gif" class="agu-fig" style="max-height: 330px" alt="850-hPa vorticity and 6-hour rain over the North Pacific in CAM6, MSE and AMSE free runs" />
-
-Twenty January days over the North Pacific. The runs share forcing and a calendar, and each makes its own weather.
-
-<div class="cm-src">Model level near 860 hPa; 6-hourly output; AR outlines from IPART.</div>
-
-<!--
-Here are the three simulations as weather. Twenty January days over the North Pacific, with vorticity near 850 hPa on top and six-hour rain below; the black outlines are detected rivers. The runs share the sea surface temperature and the calendar, and each makes its own storms, so no frame of one matches a frame of another. All three produce cyclones with fronts trailing from them and rain along the fronts. By eye the fronts under mean squared error are broader and the rain bands paler. An impression from one month needs statistics behind it, and the composites supply them.
--->
-
----
-
-# Fronts in the AR-relative frame
-
-<div class="cm-cols agu-comp">
+<div class="cm-cols agu-ke">
 <div>
 
-<img src="/agu-ar/fgen_composite.png" class="agu-fig" style="max-height: 390px" alt="Composite frontogenesis and front strength in CAM6, and MSE and AMSE minus CAM6" />
+<img src="/agu-ar/max_ivt_cdf.png" class="agu-fig" style="max-height: 340px" alt="Cumulative distribution of lifetime-maximum IVT for CAM6, MSE and AMSE ARs" />
+
+<div class="cm-src">Lifetime-maximum IVT of each tracked AR; shading is a 95% bootstrap over years.</div>
 
 </div>
 <div class="cm-right">
 
-- Top row: **CAM6**. Lower rows: each emulator **minus CAM6**.
-- The deficit in the 500-hPa front under MSE <b>shrinks under AMSE</b>.
-- Low-level frontogenesis at the **head** stays weak under both losses.
+Median AR maximum IVT, relative to CAM6:
 
-<div class="cm-src">Composites over North Pacific ARs; stippling marks differences outside the bootstrap interval. Horizontal kinematic frontogenesis and potential temperature gradient, 1980–2014.</div>
+<div class="agu-pair">
+<div class="mse"><b>−6%</b><span>MSE</span></div>
+<div class="amse"><b>+2%</b><span>AMSE</span></div>
+</div>
+
+ARs above 1000 kg m⁻¹ s⁻¹: **64%** of CAM6 tracks, **58%** of MSE tracks.
+
+Mean IVT over the footprint is within 1% under MSE: the bias is in the **peaks**.
 
 </div>
 </div>
+
+<div class="cm-src">3882 CAM6, 3462 MSE and 3791 AMSE tracks in 30–45°N, 164°E–140°W, 1980–2014.</div>
 
 <!--
-Composite every North Pacific river in the common frame and the differences become maps. The top row is CAM6: frontogenesis at 850 hPa sits on the cold edge of the river and peaks at the head, and the front at 500 hPa lies along the cold flank. The middle row is the emulator trained with mean squared error minus CAM6, and the upper front is weak along the whole river. In the bottom row, with the adjusted loss, that deficit has largely gone and the low-level frontogenesis in the tail and middle has recovered. The blue patch at the head remains in both.
+The first place to look is the strength of the rivers themselves. For every tracked river we take the largest vapor transport it reaches in its life and plot the cumulative distribution, the same diagnostic Sean Heslin uses for GraphCast forecasts. A curve to the left means weaker rivers. Under mean squared error the whole distribution sits left of CAM6, with the median 6 percent low, although the mean transport over the footprint is within 1 percent. Under the adjusted loss the curve returns to CAM6 and passes slightly beyond it, 2 percent high at the median.
+-->
+
+---
+
+# The front across the AR through its life cycle
+
+<img src="/agu-ar/front_lifecycle.gif" class="agu-fig" style="max-height: 300px" alt="Composite cross-section of front strength from 48 h before to 48 h after peak IVT in CAM6, MSE and AMSE, with front strength at 500 and 850 hPa" />
+
+At peak IVT the 500-hPa front is **6–24% weak under MSE** and **0–12% weak under AMSE**, depending on the measure.
+
+<div class="cm-src">Composite potential temperature gradient across ARs lasting at least 120 h; 789 CAM6, 877 MSE and 815 AMSE tracks, 1980–2014; curves use the 90th percentile across the section.</div>
+
+<!--
+Now the front that the river rides on. Each panel is a section across the river, cold air on the left, composited over about 800 long-lived rivers and stepped through four days centred on the time of peak transport. The curves on the right follow the strength of the front at two levels. In CAM6 the front sharpens as the river intensifies and relaxes afterwards. Under mean squared error the front starts weak and stays weak. Under the adjusted loss it tracks CAM6 at 850 hPa throughout and reaches CAM6 at 500 hPa by the peak. The size of the deficit depends on how the section is reduced to one number, so the slide gives the range.
 -->
 
 ---
@@ -295,4 +320,45 @@ A change of training objective restores much of the frontal dynamics and the hea
 
 <!--
 The right-hand panel of the last slide, read at one threshold. Every dot is a tracked river; the filled ones have frontogenesis above 1 kelvin per 100 kilometres per 3 hours somewhere in the tail or middle. In CAM6 that is 8.7 percent of rivers, about one in eleven. Under mean squared error it is 4.1 percent, half as many. Under the adjusted loss it is 8.0 percent, almost back to CAM6. These are the rivers that matter for hazard, and they are the ones a smoothing loss removes.
+-->
+
+---
+
+
+# Backup: low-level vorticity and rain in three free runs
+
+<img src="/agu-ar/vort_rain_3runs.gif" class="agu-fig" style="max-height: 330px" alt="850-hPa vorticity and 6-hour rain over the North Pacific in CAM6, MSE and AMSE free runs" />
+
+Twenty January days over the North Pacific. The runs share forcing and a calendar, and each makes its own weather.
+
+<div class="cm-src">Model level near 860 hPa; 6-hourly output; AR outlines from IPART.</div>
+
+<!--
+Here are the three simulations as weather. Twenty January days over the North Pacific, with vorticity near 850 hPa on top and six-hour rain below; the black outlines are detected rivers. The runs share the sea surface temperature and the calendar, and each makes its own storms, so no frame of one matches a frame of another. All three produce cyclones with fronts trailing from them and rain along the fronts. By eye the fronts under mean squared error are broader and the rain bands paler. An impression from one month needs statistics behind it, and the composites supply them.
+-->
+
+---
+
+
+# Backup: fronts in the AR-relative frame
+
+<div class="cm-cols agu-comp">
+<div>
+
+<img src="/agu-ar/fgen_composite.png" class="agu-fig" style="max-height: 390px" alt="Composite frontogenesis and front strength in CAM6, and MSE and AMSE minus CAM6" />
+
+</div>
+<div class="cm-right">
+
+- Top row: **CAM6**. Lower rows: each emulator **minus CAM6**.
+- The deficit in the 500-hPa front under MSE <b>shrinks under AMSE</b>.
+- Low-level frontogenesis at the **head** stays weak under both losses.
+
+<div class="cm-src">Composites over North Pacific ARs; stippling marks differences outside the bootstrap interval. Horizontal kinematic frontogenesis and potential temperature gradient, 1980–2014.</div>
+
+</div>
+</div>
+
+<!--
+Composite every North Pacific river in the common frame and the differences become maps. The top row is CAM6: frontogenesis at 850 hPa sits on the cold edge of the river and peaks at the head, and the front at 500 hPa lies along the cold flank. The middle row is the emulator trained with mean squared error minus CAM6, and the upper front is weak along the whole river. In the bottom row, with the adjusted loss, that deficit has largely gone and the low-level frontogenesis in the tail and middle has recovered. The blue patch at the head remains in both.
 -->

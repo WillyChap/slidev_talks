@@ -13,7 +13,9 @@
     "camulator": "PATH=\"$PWD/.node-env/bin:$PATH\" slidev camulator-aigeo.md --remote",
     "camulator:export": "PATH=\"$PWD/.node-env/bin:$PATH\" slidev export camulator-aigeo.md",
     "coupling": "PATH=\"$PWD/.node-env/bin:$PATH\" slidev camulator-coupling.md --remote",
-    "coupling:export": "PATH=\"$PWD/.node-env/bin:$PATH\" slidev export camulator-coupling.md"
+    "coupling:export": "PATH=\"$PWD/.node-env/bin:$PATH\" slidev export camulator-coupling.md",
+    "agu": "PATH=\"$PWD/.node-env/bin:$PATH\" slidev agu-ar-amse.md --remote",
+    "agu:export": "PATH=\"$PWD/.node-env/bin:$PATH\" slidev export agu-ar-amse.md"
   },
   "overrides": {
     "floating-vue": "5.2.2"

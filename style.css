@@ -269,3 +269,27 @@
 .cm-cols:has(.cm-grid) .cm-right li { margin: 0.3rem 0; line-height: 1.45; }
 .cm-grid { max-width: none; margin-top: 0.3rem; }
 .cm-grid { width: 285px; margin: 0.1rem auto 0; }
+
+/* ---- AGU 2026 AR / AMSE deck (agu-*) ---- */
+.agu-fig { display: block; margin: 0.3rem auto; max-width: 100%; object-fit: contain; background: white; }
+.agu-globe { width: 300px; height: 300px; border-radius: 50%; display: block; margin: 0.2rem auto 0; }
+.agu-intro { grid-template-columns: 0.9fr 1.1fr; align-items: center; }
+.agu-q { margin-top: 1rem; padding: 0.6rem 0.8rem; border-left: 4px solid var(--cu-gold); background: #FAF8F2; font-size: 0.95em; }
+.agu-ke, .agu-comp { grid-template-columns: 1.4fr 1fr; align-items: center; }
+.agu-comp { grid-template-columns: 1.6fr 1fr; }
+.agu-sum { grid-template-columns: 1.7fr 1fr; gap: 1.2rem; }
+.agu-sum .cm-right li { margin: 0.7rem 0; }
+.agu-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; margin: 0.6rem 0 0.9rem; }
+.agu-pair > div { background: #FAF8F2; border-top: 4px solid; padding: 0.4rem 0.6rem; display: flex; flex-direction: column; }
+.agu-pair .mse { border-color: #D55E00; }
+.agu-pair .amse { border-color: #0072B2; }
+.agu-pair b { font-size: 1.7rem; line-height: 1.1; }
+.agu-pair span { font-size: 0.75em; color: var(--cu-text-muted); }
+.agu-rain { grid-template-columns: 1.5fr 1fr; align-items: center; }
+.agu-swap { display: grid; }
+.agu-swap img { grid-area: 1 / 1; width: 100%; max-height: 360px; object-fit: contain; background: white; transition: opacity 0.5s ease; }
+.agu-swap img.slidev-vclick-hidden { opacity: 0; }
+.agu-stack { display: grid; }
+.agu-stack > div { grid-area: 1 / 1; transition: opacity 0.5s ease, transform 0.5s ease; }
+.agu-stack > div.slidev-vclick-hidden { opacity: 0; transform: translateY(8px); }
+.agu-foot { font-size: 0.75rem; margin-top: 0.6rem; }
